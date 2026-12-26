@@ -1,1 +1,24 @@
-[]
+[
+    {
+          "id": "2026-12-26",
+          "date": "26 de dezembro de 2026",
+          "title": "Radar da semana | 21 a 27 de dezembro de 2026",
+          "intro": "Nesta edição, reunimos experiências de protagonismo estudantil e educação inclusiva. As histórias inspiram práticas em que os interesses dos alunos e a acessibilidade orientam o planejamento pedagógico.",
+          "items": [
+                  {
+                            "title": "Quando estudantes assumem o papel de professores: uma experiência de inclusão",
+                            "source": "Porvir",
+                            "date": "23/12/2026",
+                            "url": "https://porvir.org/estudantes-professores-experiencia-inclusao/",
+                            "summary": "Em uma escola pública de Montes Claros, o interesse de um estudante autista por tubarões virou ponto de partida para uma aula conduzida por ele, com apoio de professores e da família. A proposta integrou Ciências e Inglês e reuniu estudantes com diferentes perfis. Para quem ensina, fica a possibilidade de partir dos interesses da turma e abrir espaço para que os alunos também compartilhem conhecimentos."
+                  },
+                  {
+                            "title": "Brasileira se torna primeira mestra surdocega da América Latina",
+                            "source": "Agência Brasil",
+                            "date": "22/12/2026",
+                            "url": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-12/brasileira-se-torna-primeira-mestra-surdocega-da-america-latina",
+                            "summary": "A trajetória acadêmica de Janinne Pires Farias evidencia como acessibilidade e oportunidades podem ampliar percursos educacionais. Primeira pessoa surdocega congênita total da América Latina a concluir um mestrado, ela pesquisou narrativas autobiográficas. A história convida escolas a planejar recursos de comunicação acessíveis e a manter altas expectativas de aprendizagem."
+                  }
+          ]
+    }
+]
