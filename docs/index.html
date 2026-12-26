@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Notícias semanais e ideias práticas sobre tecnologia educacional, IA, cultura maker e robótica para professores.">
+  <meta name="theme-color" content="#123b35">
+  <title>Lab do Prof. Rafael Herdy — Educação em movimento</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17332e;
+      --muted: #58716c;
+      --paper: #f5f7f2;
+      --card: #fff;
+      --accent: #d86d35;
+      --green: #123b35;
+      --line: #dfe7df;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: #155d51; }
+    .hero {
+      background: var(--green);
+      color: #fff;
+      padding: 3.5rem 1.25rem 3rem;
+    }
+    .wrap { width: min(960px, 100% - 2rem); margin: 0 auto; }
+    .eyebrow {
+      color: #f3bb8d;
+      font-size: .78rem;
+      font-weight: 750;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    h1 { max-width: 720px; margin: .6rem 0; font-size: clamp(2rem, 6vw, 3.7rem); line-height: 1.1; }
+    .hero p { max-width: 680px; color: #e0ede7; font-size: 1.08rem; }
+    .button {
+      display: inline-block;
+      margin-top: .7rem;
+      padding: .75rem 1.05rem;
+      border-radius: .6rem;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 750;
+      text-decoration: none;
+    }
+    .button[hidden] { display: none; }
+    main { padding: 2.5rem 0 4rem; }
+    h2 { font-size: 1.65rem; }
+    .intro { color: var(--muted); max-width: 700px; }
+    .post {
+      margin: 1.5rem 0;
+      padding: clamp(1rem, 3vw, 1.6rem);
+      border: 1px solid var(--line);
+      border-radius: .9rem;
+      background: var(--card);
+      box-shadow: 0 5px 22px #123b3508;
+    }
+    .post time { color: var(--muted); font-size: .9rem; }
+    .post h3 { margin: .3rem 0 .6rem; font-size: 1.35rem; }
+    .news { padding-left: 1.2rem; }
+    .news li { margin: 1.1rem 0; }
+    .news a { font-weight: 700; }
+    .source { display: block; color: var(--muted); font-size: .9rem; }
+    .excerpt { margin: .25rem 0; color: #324c46; }
+    .empty { padding: 1rem; border: 1px dashed #9ab1a9; border-radius: .7rem; }
+    footer { padding: 1.5rem 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+    @media (prefers-reduced-motion: no-preference) {
+      a { transition: color .15s ease; }
+      a:hover { color: var(--accent); }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Educação · tecnologia · mão na massa</div>
+      <h1>Lab do Prof. Rafael Herdy</h1>
+      <p>Notícias da semana e ideias para levar IA, cultura maker e robótica à realidade da escola — com o olhar de quem ensina.</p>
+      <a id="telegram-link" class="button" href="#" hidden>Receber no Telegram</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <h2>Radar da semana</h2>
+    <p class="intro">Uma seleção semanal de notícias e referências para professores. Cada síntese é escrita em palavras próprias e leva à matéria original.</p>
+    <div id="posts" aria-live="polite"><p>Carregando as publicações…</p></div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <p>Conteúdo informativo para educadores. As notícias pertencem às fontes identificadas; consulte os links originais para contexto e atualizações.</p>
+      <p>Este site não usa cookies de publicidade nem coleta dados de visitantes.</p>
+    </div>
+  </footer>
+  <script>
+    const postsRoot = document.getElementById("posts");
+    const telegramLink = document.getElementById("telegram-link");
+
+    function makeText(tag, value, className) {
+      const element = document.createElement(tag);
+      element.textContent = value || "";
+      if (className) element.className = className;
+      return element;
+    }
+
+    function renderPost(post) {
+      const article = document.createElement("article");
+      article.className = "post";
+      article.id = post.id;
+      article.append(makeText("time", post.date || ""));
+      article.append(makeText("h3", post.title || "Radar da semana"));
+      article.append(makeText("p", post.intro || ""));
+
+      const list = document.createElement("ol");
+      list.className = "news";
+      for (const item of post.items || []) {
+        if (!item || !/^https?:\/\//i.test(item.url || "")) continue;
+        const row = document.createElement("li");
+        const link = document.createElement("a");
+        link.href = item.url;
+        link.textContent = item.title || "Abrir matéria";
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        row.append(link);
+        row.append(makeText("span", `${item.source || "Fonte"} · ${item.date || ""}`, "source"));
+        if (item.summary) row.append(makeText("p", item.summary, "excerpt"));
+        list.append(row);
+      }
+      article.append(list);
+      return article;
+    }
+
+    async function loadBlog() {
+      try {
+        const [postsResponse, configResponse] = await Promise.all([
+          fetch("./posts.json", { cache: "no-store" }),
+          fetch("./site-config.json", { cache: "no-store" })
+        ]);
+        if (!postsResponse.ok) throw new Error("Não foi possível carregar as publicações.");
+        const posts = await postsResponse.json();
+        if (configResponse.ok) {
+          const config = await configResponse.json();
+          if (/^https?:\/\//i.test(config.telegramJoinUrl || "")) {
+            telegramLink.href = config.telegramJoinUrl;
+            telegramLink.hidden = false;
+          }
+        }
+        postsRoot.replaceChildren();
+        if (!Array.isArray(posts) || posts.length === 0) {
+          postsRoot.append(makeText("p", "O primeiro radar semanal será publicado em breve.", "empty"));
+          return;
+        }
+        for (const post of posts) postsRoot.append(renderPost(post));
+      } catch (error) {
+        postsRoot.replaceChildren(makeText("p", "Não foi possível carregar as publicações agora. Tente novamente mais tarde.", "empty"));
+      }
+    }
+    loadBlog();
+  </script>
+</body>
+</html>
