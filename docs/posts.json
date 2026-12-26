@@ -1,24 +1,87 @@
 [
-    {
-          "id": "2026-12-26",
-          "date": "26 de dezembro de 2026",
-          "title": "Radar da semana | 21 a 27 de dezembro de 2026",
-          "intro": "Nesta edição, reunimos experiências de protagonismo estudantil e educação inclusiva. As histórias inspiram práticas em que os interesses dos alunos e a acessibilidade orientam o planejamento pedagógico.",
-          "items": [
-                  {
-                            "title": "Quando estudantes assumem o papel de professores: uma experiência de inclusão",
-                            "source": "Porvir",
-                            "date": "23/12/2026",
-                            "url": "https://porvir.org/estudantes-professores-experiencia-inclusao/",
-                            "summary": "Em uma escola pública de Montes Claros, o interesse de um estudante autista por tubarões virou ponto de partida para uma aula conduzida por ele, com apoio de professores e da família. A proposta integrou Ciências e Inglês e reuniu estudantes com diferentes perfis. Para quem ensina, fica a possibilidade de partir dos interesses da turma e abrir espaço para que os alunos também compartilhem conhecimentos."
-                  },
-                  {
-                            "title": "Brasileira se torna primeira mestra surdocega da América Latina",
-                            "source": "Agência Brasil",
-                            "date": "22/12/2026",
-                            "url": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-12/brasileira-se-torna-primeira-mestra-surdocega-da-america-latina",
-                            "summary": "A trajetória acadêmica de Janinne Pires Farias evidencia como acessibilidade e oportunidades podem ampliar percursos educacionais. Primeira pessoa surdocega congênita total da América Latina a concluir um mestrado, ela pesquisou narrativas autobiográficas. A história convida escolas a planejar recursos de comunicação acessíveis e a manter altas expectativas de aprendizagem."
-                  }
-          ]
-    }
+  {
+    "id": "2026-12-26",
+    "date": "Atualizado em 26 de dezembro de 2026",
+    "title": "Radar especial | Tecnologia e aprendizagem na escola",
+    "intro": "Uma edição ampliada com notícias, práticas e referências para professores: IA, educação digital e midiática, BNCC Computação, cultura maker, robótica, aprendizagem criativa, fabricação digital e formação docente. Cada síntese é original e leva à fonte para leitura completa.",
+    "items": [
+      {
+        "title": "IA na educação: compreender, avaliar e criar com responsabilidade",
+        "source": "Code.org",
+        "date": "Atualizado em 2026",
+        "url": "https://code.org/en-US/professional-learning/artificial-intelligence-101",
+        "summary": "A formação AI 101 vai além de ensinar comandos para uma ferramenta: aborda como a IA funciona, como avaliar respostas e vieses e como planejar usos intencionais em aulas e avaliações. Para professores, o ponto de partida é desenvolver fluência crítica antes de incorporar a novidade à rotina."
+      },
+      {
+        "title": "Tecnologia educacional: escolher recursos pelo valor pedagógico",
+        "source": "CIEB",
+        "date": "Maio de 2025",
+        "url": "https://cieb.net.br/wp-content/uploads/2025/05/CIEB-Notas-Tecnicas-25-Recursos-Educacionais-Digitais-Pedagogicos-matriz-de-referencia-para-avaliacao-e-selecao-na-area-de-Matematica-1.pdf",
+        "summary": "A nota técnica apresenta uma matriz para avaliar e selecionar recursos educacionais digitais pedagógicos de Matemática. É uma lente útil para relacionar ferramenta, objetivo de aprendizagem e qualidade antes de adotar tecnologia só por ser novidade."
+      },
+      {
+        "title": "Educação digital e midiática: leitura crítica também se ensina",
+        "source": "EducaMídia",
+        "date": "Materiais para educadores",
+        "url": "https://educamidia.org.br/educadores/",
+        "summary": "A plataforma reúne planos de aula e materiais abertos que podem ser adaptados a diferentes etapas da educação básica. Uma possibilidade prática é investigar com a turma quem publicou uma mensagem, quais evidências ela apresenta e como o formato influencia a interpretação."
+      },
+      {
+        "title": "BNCC Computação: currículo, formação e avaliação precisam caminhar juntos",
+        "source": "CIEB",
+        "date": "04/11/2025",
+        "url": "https://cieb.net.br/?p=12152",
+        "summary": "O CIEBcast aborda Computação como direito de aprendizagem e discute dimensões para sua implementação: atualização curricular, formação docente, recursos pedagógicos e avaliação. A conversa ajuda a pensar além de uma aula isolada de programação."
+      },
+      {
+        "title": "Maker e robótica: projetos com micro:bit e Raspberry Pi Pico",
+        "source": "Raspberry Pi Foundation",
+        "date": "Curso para educadores",
+        "url": "https://training-hub.raspberrypi.org/en/courses/teach-computing-introducing-physical-computing",
+        "summary": "A formação apresenta computação física com BBC micro:bit ou Raspberry Pi Pico. Educadores planejam uma solução para um problema, programam, testam e consideram como integrar a experiência ao currículo — inclusive começando por simuladores."
+      },
+      {
+        "title": "Aprendizagem criativa em quatro movimentos",
+        "source": "MIT Media Lab",
+        "date": "Curso gratuito · 6 semanas",
+        "url": "https://lcl.media.mit.edu/",
+        "summary": "O Learning Creative Learning organiza a aprendizagem em projetos, paixão, pares e brincadeira. O curso aberto convida educadores a criar algo de que gostam e compartilhar o processo em uma comunidade multilíngue — princípios que também inspiram experiências autorais para estudantes."
+      },
+      {
+        "title": "Prototipagem e fabricação digital: ideias que viram aula",
+        "source": "SCOPES-DF",
+        "date": "Planos de aula abertos",
+        "url": "https://www.scopesdf.org/",
+        "summary": "A comunidade reúne centenas de planos que integram ferramentas de fabricação digital a diferentes disciplinas. Circuitos de papel, modelagem e impressão 3D podem virar desafios de investigação, desde que o protótipo responda a uma necessidade real de aprendizagem."
+      },
+      {
+        "title": "Formação docente em cultura digital: autoavaliar para avançar",
+        "source": "CIEB",
+        "date": "22/09/2025",
+        "url": "https://cieb.net.br/?p=12102",
+        "summary": "A matriz atualizada de competências digitais para professores incorpora inteligência artificial, prática inclusiva e gestão de dados. A autoavaliação pode ajudar cada educador a escolher um próximo passo de formação, em vez de seguir uma lista genérica de ferramentas."
+      },
+      {
+        "title": "Do caroço ao futuro: prototipagem a partir de um problema local",
+        "source": "Porvir",
+        "date": "11/12/2026",
+        "url": "https://porvir.org/caroco-futuro-reaproveitar-sementes/",
+        "summary": "Em Tucuruí, uma turma de 7º ano investigou o descarte de sementes de açaí, ouviu a comunidade e testou possibilidades de reaproveitamento. A reportagem mostra uma sequência concreta de aprendizagem por projetos: observar o território, pesquisar, propor e experimentar soluções."
+      },
+      {
+        "title": "Quando estudantes assumem o papel de professores: uma experiência de inclusão",
+        "source": "Porvir",
+        "date": "23/12/2026",
+        "url": "https://porvir.org/estudantes-professores-experiencia-inclusao/",
+        "summary": "Em uma escola pública de Montes Claros, o interesse de um estudante autista por tubarões virou ponto de partida para uma aula conduzida por ele, com apoio de professores e da família. A proposta integrou Ciências e Inglês e reuniu estudantes com diferentes perfis. Para quem ensina, fica a possibilidade de partir dos interesses da turma e abrir espaço para que os alunos também compartilhem conhecimentos."
+      },
+      {
+        "title": "Brasileira se torna primeira mestra surdocega da América Latina",
+        "source": "Agência Brasil",
+        "date": "22/12/2026",
+        "url": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-12/brasileira-se-torna-primeira-mestra-surdocega-da-america-latina",
+        "summary": "A trajetória acadêmica de Janinne Pires Farias evidencia como acessibilidade e oportunidades podem ampliar percursos educacionais. Primeira pessoa surdocega congênita total da América Latina a concluir um mestrado, ela pesquisou narrativas autobiográficas. A história convida escolas a planejar recursos de comunicação acessíveis e a manter altas expectativas de aprendizagem."
+      }
+    ]
+  }
 ]
