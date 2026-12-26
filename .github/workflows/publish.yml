@@ -1,0 +1,64 @@
+name: Publicar conteúdo semanal
+
+on:
+  schedule:
+    - cron: "0 21 * * 1,3,5"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Gerar uma prévia sem publicar nem alterar o site"
+        type: boolean
+        required: true
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publicacao-semanal
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar projeto
+        uses: actions/checkout@v4
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Executar testes rápidos
+        run: python -m unittest discover -s tests -v
+
+      - name: Gerar e publicar conteúdo
+        id: publish
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_THREAD_IA: ${{ vars.TELEGRAM_THREAD_IA }}
+          TELEGRAM_THREAD_MAKER: ${{ vars.TELEGRAM_THREAD_MAKER }}
+          TELEGRAM_THREAD_GENERAL: ${{ vars.TELEGRAM_THREAD_GENERAL }}
+          TELEGRAM_JOIN_URL: ${{ vars.TELEGRAM_JOIN_URL }}
+          BLOG_URL: ${{ vars.BLOG_URL }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        run: python scripts/publish.py
+
+      - name: Salvar estado e conteúdo do blog
+        if: always()
+        run: |
+          if [ -n "$(git status --short -- docs)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add docs/posts.json docs/automation-state.json docs/site-config.json
+            git commit -m "Atualiza publicacoes do blog"
+            git push
+          fi
+
+      - name: Informar falha de publicação
+        if: steps.publish.outcome == 'failure'
+        run: exit 1
